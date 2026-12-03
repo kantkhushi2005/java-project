@@ -1,0 +1,334 @@
+================================================================================
+              EXAM CHEAT SHEET: GIT, GITHUB, DOCKER & SELENIUM
+================================================================================
+
+--------------------------------------------------------------------------------
+1. GIT CHEAT SHEET (LOCAL VERSION CONTROL)
+--------------------------------------------------------------------------------
+* Configure identity:
+    git config --global user.name "Your Name"
+    git config --global user.email "you@example.com"
+    -> Sets commit author details (required on fresh lab machines).
+
+* Initialize repo:
+    git init
+    -> Creates a new local Git repository (.git folder).
+
+* Check status:
+    git status
+    -> Shows modified, untracked, and staged files.
+
+* Stage files:
+    git add <file>
+    git add .
+    -> Moves changes to the Staging Area (index).
+
+* Commit changes:
+    git commit -m "Commit message"
+    -> Saves staged snapshot to local repository history.
+
+* View history:
+    git log --oneline
+    -> Displays compact commit hashes and messages.
+
+* View changes:
+    git diff
+    -> Shows unstaged line-by-line modifications.
+
+* List / create branch:
+    git branch
+    git branch <name>
+    -> Lists branches or creates a new branch.
+
+* Switch branch:
+    git checkout -b <name>    (or: git switch -c <name>)
+    -> Creates and switches to a new branch in one step.
+
+* Merge branch:
+    git merge <branch-name>
+    -> Merges <branch-name> into your currently active branch.
+
+* Undo unstaged file:
+    git checkout -- <file>    (or: git restore <file>)
+    -> Discards local edits in working directory.
+
+* Unstage file:
+    git reset HEAD <file>     (or: git restore --staged <file>)
+    -> Removes file from staging without losing edits.
+
+
+--------------------------------------------------------------------------------
+2. GITHUB CHEAT SHEET (REMOTE COLLABORATION)
+--------------------------------------------------------------------------------
+* Clone remote repo:
+    git clone <repo-url>
+    -> Downloads a remote GitHub repository to your machine.
+
+* Link remote repo:
+    git remote add origin <repo-url>
+    -> Connects local repo (git init) to an empty GitHub repo.
+
+* Verify remotes:
+    git remote -v
+    -> Displays fetch/push URLs for linked remotes.
+
+* Rename branch to main:
+    git branch -M main
+    -> Renames default branch to main before first push.
+
+* Push first time:
+    git push -u origin main
+    -> Uploads commits to GitHub and sets upstream tracking.
+
+* Subsequent pushes:
+    git push
+    -> Pushes new local commits to tracked remote branch.
+
+* Pull latest changes:
+    git pull origin main
+    -> Fetches and merges remote updates into local branch.
+
+* Fetch without merge:
+    git fetch origin
+    -> Downloads remote metadata/commits without modifying local files.
+
+>>> Typical "Create & Push" Sequence:
+    git init
+    git add .
+    git commit -m "Initial commit"
+    git branch -M main
+    git remote add origin https://github.com/<username>/<repo>.git
+    git push -u origin main
+
+
+--------------------------------------------------------------------------------
+3. DOCKER CHEAT SHEET (IMAGES, CONTAINERS & DOCKER HUB)
+--------------------------------------------------------------------------------
+Core Concepts (For Viva / Short Questions):
+* Dockerfile: Text recipe with instructions (FROM, WORKDIR, COPY, RUN, EXPOSE,
+  CMD) used to build an image.
+* Image: Read-only template containing application code, runtime, and
+  dependencies.
+* Container: Live, runnable instance of an image.
+* Registry (Docker Hub): Cloud repository for storing and sharing images.
+
+Essential Docker Commands:
+* Check version / info:
+    docker --version
+    docker info
+    -> Verifies Docker CLI and running Docker Engine/Daemon.
+
+* Build image:
+    docker build -t <image-name>:<tag> .
+    -> Builds an image from the Dockerfile in the current folder (.).
+
+* List local images:
+    docker images
+    -> Displays all downloaded/built images on your system.
+
+* Run container:
+    docker run --name <cname> -d -p 8080:80 <image>
+    -> Starts container in background (-d), mapping host port 8080 to
+       container port 80.
+
+* Run interactive shell:
+    docker run -it <image> /bin/bash    (or: sh)
+    -> Runs container with an interactive terminal attached.
+
+* List containers:
+    docker ps       (running containers)
+    docker ps -a    (all containers including stopped ones)
+
+* View container logs:
+    docker logs -f <container>
+    -> Streams standard output logs from a container.
+
+* Enter running container:
+    docker exec -it <container> /bin/bash    (or: sh)
+    -> Opens a shell inside an already running container.
+
+* Stop / Start container:
+    docker stop <container>
+    docker start <container>
+    -> Gracefully stops or restarts a container.
+
+* Remove container:
+    docker rm <container>       (stopped container)
+    docker rm -f <container>    (forces removal if running)
+
+* Remove image:
+    docker rmi <image-name>
+    -> Deletes a local Docker image (must remove its containers first).
+
+* Docker Hub login:
+    docker login
+    -> Authenticates CLI with your Docker Hub credentials.
+
+* Tag image for Hub:
+    docker tag <local-image> <username>/<repo>:<tag>
+    -> Tags a local image with your Docker Hub namespace.
+
+* Push / Pull image:
+    docker push <username>/<repo>:<tag>
+    docker pull <username>/<repo>:<tag>
+    -> Uploads image to or downloads image from Docker Hub.
+
+>>> Sample Dockerfile (Java / General App Pattern):
+    FROM openjdk:17-jdk-slim
+    WORKDIR /app
+    COPY target/app.jar app.jar
+    EXPOSE 8080
+    CMD ["java", "-jar", "app.jar"]
+
+
+--------------------------------------------------------------------------------
+4. SELENIUM + MAVEN + TESTNG LAB QUICK REFERENCE
+--------------------------------------------------------------------------------
+Folder Structure:
+    selenium-jenkins-lab/
+    ├── pom.xml
+    ├── testng.xml
+    └── src/
+        └── test/
+            └── java/
+                └── tests/
+                    └── UiFormTest.java
+
+1) pom.xml (Dependencies & Surefire Plugin):
+    <project xmlns="http://maven.apache.org/POM/4.0.0"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+        <modelVersion>4.0.0</modelVersion>
+
+        <groupId>com.lab.selenium</groupId>
+        <artifactId>selenium-jenkins-lab</artifactId>
+        <version>1.0-SNAPSHOT</version>
+
+        <properties>
+            <maven.compiler.source>17</maven.compiler.source>
+            <maven.compiler.target>17</maven.compiler.target>
+            <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        </properties>
+
+        <dependencies>
+            <dependency>
+                <groupId>org.seleniumhq.selenium</groupId>
+                <artifactId>selenium-java</artifactId>
+                <version>4.25.0</version>
+            </dependency>
+            <dependency>
+                <groupId>org.testng</groupId>
+                <artifactId>testng</artifactId>
+                <version>7.10.2</version>
+                <scope>test</scope>
+            </dependency>
+        </dependencies>
+
+        <build>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.2.5</version>
+                    <configuration>
+                        <suiteXmlFiles>
+                            <suiteXmlFile>testng.xml</suiteXmlFile>
+                        </suiteXmlFiles>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </build>
+    </project>
+
+2) testng.xml (Root Folder):
+    <?xml version="1.0" encoding="UTF-8"?>
+    <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+    <suite name="SeleniumLabSuite">
+        <test name="UiFormTests">
+            <classes>
+                <class name="tests.UiFormTest"/>
+            </classes>
+        </test>
+    </suite>
+
+3) UiFormTest.java (src/test/java/tests/UiFormTest.java):
+    package tests;
+
+    import org.openqa.selenium.By;
+    import org.openqa.selenium.WebDriver;
+    import org.openqa.selenium.WebElement;
+    import org.openqa.selenium.chrome.ChromeDriver;
+    import org.openqa.selenium.support.ui.Select;
+    import org.testng.Assert;
+    import org.testng.annotations.AfterClass;
+    import org.testng.annotations.BeforeClass;
+    import org.testng.annotations.Test;
+
+    public class UiFormTest {
+        WebDriver driver;
+
+        @BeforeClass
+        public void setUp() {
+            driver = new ChromeDriver();
+            driver.manage().window().maximize();
+            driver.get("https://artoftesting.com/samplesiteforselenium");
+        }
+
+        @Test(priority = 1)
+        public void verifyTextboxAndButton() {
+            WebElement nameBox = driver.findElement(By.id("fname"));
+            nameBox.clear();
+            nameBox.sendKeys("Rahul");
+            Assert.assertEquals(nameBox.getAttribute("value"), "Rahul");
+
+            WebElement submitBtn = driver.findElement(By.xpath("//button[@id='idOfButton']"));
+            Assert.assertTrue(submitBtn.isDisplayed());
+            submitBtn.click();
+        }
+
+        @Test(priority = 2)
+        public void verifyRadioButton() {
+            WebElement maleRadio = driver.findElement(By.cssSelector("input#male"));
+            maleRadio.click();
+            Assert.assertTrue(maleRadio.isSelected());
+        }
+
+        @Test(priority = 3)
+        public void verifyDropdown() {
+            WebElement dropdownEl = driver.findElement(By.id("testingDropdown"));
+            Select select = new Select(dropdownEl);
+            select.selectByVisibleText("Performance Testing");
+            Assert.assertEquals(select.getFirstSelectedOption().getText(), "Performance Testing");
+        }
+
+        @AfterClass
+        public void tearDown() {
+            if (driver != null) {
+                driver.quit();
+            }
+        }
+    }
+
+4) Run Command:
+    mvn clean test
+
+
+--------------------------------------------------------------------------------
+5. QUICK LAST-MINUTE TROUBLESHOOTING CHECKLIST
+--------------------------------------------------------------------------------
+* Git push rejected ("Updates were rejected"):
+    Run: git pull --rebase origin main
+    Then: git push
+
+* Docker daemon connection error on Windows:
+    Open Docker Desktop from the Start menu and wait until the engine shows
+    "Running" before running docker commands in CMD.
+
+* Container exits immediately:
+    Check logs with: docker logs <container-id>
+    Verify the CMD in your Dockerfile runs a foreground process.
+
+* Maven / Selenium tests not running:
+    Ensure all files are saved (Ctrl + K, S in VS Code), pom.xml and
+    testng.xml are in the project root, and UiFormTest.java is inside
+    src/test/java/tests/.
